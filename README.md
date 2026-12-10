@@ -157,3 +157,63 @@ CloudWatch datapoint, not a long-term benchmark.
 ## Author
 
 Setteti Naveen Kumar Reddy
+
+## AWS Security Group Audit
+
+Implemented a read-only security audit using AWS Boto3
+to identify unrestricted IPv4 and IPv6 inbound rules.
+
+### Execution
+
+```bash
+python scripts/security_audit.py
+```
+
+### Validation Results
+
+- Security groups scanned: 2
+- Unrestricted inbound findings: 0
+- AWS region: ap-southeast-2
+- No AWS resources or security rules modified.
+
+## Incident Impact Analysis
+
+Implemented rule-based incident impact classification
+for CPU, memory, and disk utilization alerts.
+
+### Execution
+
+```bash
+python scripts/impact_analysis.py
+```
+
+| Resource | Severity | Priority |
+|---|---|---|
+| CPU | Critical | P1 |
+| Memory | Warning | P2 |
+| Disk | Critical | P1 |
+| CPU | Normal | P4 |
+
+All four simulated scenarios executed successfully.
+
+## Security and Impact Analysis Workflow
+
+```mermaid
+flowchart TD
+    A[AWS Security Groups] --> B[Security Audit]
+    B --> C[Public Access Detection]
+    C --> D[Audit Summary]
+    E[Simulated Resource Alert] --> F[Severity Analysis]
+    F --> G[Priority Classification]
+    G --> H[Potential Impact]
+    H --> I[Recommended Action]
+```
+
+## Additional Limitations
+
+- Security audit checks unrestricted inbound CIDRs only.
+- It is not a comprehensive security or compliance audit.
+- Incident priorities are illustrative rules.
+- Impact analysis uses simulated scenarios and runs
+  independently of automated incident creation.
+
